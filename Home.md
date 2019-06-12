@@ -54,6 +54,33 @@ Currently three meta-model entities are identified
        ],
    }}
 ```
+![artefacts2entities.plantuml](https://user-images.githubusercontent.com/44889076/59340917-2f568e80-8d07-11e9-8c05-553c77bb68c8.png)
+
+Corresponding GitHub boilerplates can be found [here](https://github.com/alexey-petrov-occ/metafoam/blob/master/test/test_schema.py).
+
+# Meta-model implementation details
+As it is possible to see from the requirements, it is possible to populate meta-model items manually. But we strongly encourage for _automation_. It will benefit the whole meta-model based GUI community in the following ways:
+1. Once formalised it could be applied to any OpenFOAM fork and version as existing as future ones;
+1. Explicitly formalised knowledge could be accumulated and reused by others;
+1. It will greatly reduce the maintenance and advancement efforts that are crucial for any open source projects.
+
+Manual population is "_acceptable_" in the following cases:
+1. When it is necessary to start quickly and check feasibility of meta-model and GUI to handle your case;
+1. You don't have programming skills to put your knowledge into corresponding extractor code (ask for help);
+1. When it is difficult to formalize the extraction procedure (corresponding procedure become over complicated).
+
+As for today, meta-model extraction tools are written using shell scripting and Linux bare commands (like grep, find and e.t.c). It is planned to keep implementation programming language agnostic so that if you are experienced in some different programming languages you will be free to use them.
+
+# GUI implementation details
+GUI is supposed to be a WEB first. This design has the following benefits
+1. It will be possible to assembly and run OpenFOAM cases from any client and OS.
+1. GUI could be easily installed and run in both ways on premise and cloud.
+1. OpenFOAM developers could promote and charge for their "proprietary" solvers usage.
+
+GUI is going to be integrated with SALOME
+* Get access and be empowered by most of the SALOME services (like meshing and modelling).
+
+
 # Development tips
 1. _Flat is better than nested_ according to the [Zen of Python](https://www.python.org/dev/peps/pep-0020/). Let's keep the _meta-model_ **flat** as long as possible. Later on, it will be much easier to build different business logic on top of the same _meta-model_.
 1. Keep _meta-model_ extraction techniques programming language agnostic. Don't use file extensions for an executable script to indicate which language is used for its implementation. Use modern IDEs, like [VS Code](https://code.visualstudio.com/), for syntax highlighting.
