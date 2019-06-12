@@ -11,7 +11,49 @@ OpenFOAM is an open source platform to build finite volume solvers. As a result,
 # Extraction OpenFOAM GUI meta-model from its sources
 Let's describe as an example solvers that use "_viscosity_" model. Below it is possible to see schematically how "_extraction_" tools are supposed to layout their results to satisfy requirements mentioned above.
 ![foam2artefacts.plantuml](https://user-images.githubusercontent.com/44889076/59339544-a8a0b200-8d04-11e9-8ec5-8be3ac290108.png)
+Corresponding GitHub code can be found [here](https://github.com/alexey-petrov-occ/metafoam/tree/master/artefacts/).
 
+# OpenFOAM meta-model entities
+Currently three meta-model entities are identified
+1. "_Core_" - represents the underlying OpenFOAM fork/version functionality. For example it describes available transport models and their grouping by categories ("_viscosity_", for example).  
+```python
+{'transport': {
+       'models': [
+           {'name': 'A', 'attrs': [
+               {'x_attr': {'name': 'x', 'value': 1}},
+               {'y_type': {'name': 'y', 'value': '1'}},
+           ]},
+           {'name': 'B', 'attrs': [
+               {'z_attr': {'name': 'z', 'value': False}},
+           ]},
+           {'name': 'C', 'attrs': []},
+       ],
+       'categories': [
+           {'name': 'K', 'models': ['A']},
+           {'name': 'L', 'models': ['A', 'C']},
+       ],
+   }}
+```
+2. "_Solver_" - refer to OpenFOAM "core" functionality solver relates on. For example, it could say that it relates on "_viscosity_" transport model.
+```python
+{'transport': 'L'}
+```
+3. "_GUI_" - details "_solver_" description against OpenFOAM "_core_" one to satisfy GUI workflow requirements (user should be able to switch between the "models" available for the given "solver" and while corresponding "model" attributes should accept and keep user input)
+```python
+{'transport': {
+       'category': 'L',
+       'model': 'C',
+       'models': [
+           {'name': 'A', 'attrs': [
+               {'x_attr': {'name': 'x', 'value': 22}},
+               {'y_type': {'name': 'y', 'value': '111'}},
+           ]},
+           {'name': 'C', 'attrs': [
+               {'z_attr': {'name': 'z', 'value': True}},
+           ]},
+       ],
+   }}
+```
 # Development tips
 1. _Flat is better than nested_ according to the [Zen of Python](https://www.python.org/dev/peps/pep-0020/). Let's keep the _meta-model_ **flat** as long as possible. Later on, it will be much easier to build different business logic on top of the same _meta-model_.
 1. Keep _meta-model_ extraction techniques programming language agnostic. Don't use file extensions for an executable script to indicate which language is used for its implementation. Use modern IDEs, like [VS Code](https://code.visualstudio.com/), for syntax highlighting.
