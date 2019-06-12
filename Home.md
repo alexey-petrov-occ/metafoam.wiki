@@ -1,4 +1,4 @@
-Welcome to the KETEPFlow wiki!
+Welcome to the MetaFOAM wiki!
 
 # Requirements
 1. It should be possible to populate the _meta-model_ items both automatically (via corresponding scripts) or manually. This comes from the fact that some OpenFOAM entities could be difficult to formalize. Therefore, a way to incorporate _manual_ description should be supported.
