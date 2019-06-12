@@ -1,7 +1,7 @@
 Welcome to the MetaFOAM wiki!
 
 # Rational
-OpenFOAM is an open source platform to build finite volume solvers. As a result, the number of solvers it supports is unlimited. As of today, there are no efficient way to build a GUI for all these solvers (including different forks and versions). Absence of freely available GUI makes OpenFOAM adoption difficult. OCC & [KETEP](http://www.ketep.re.kr/eng) are going to come up with a generic approach to build OpenFOAM solver's GUI. The main idea is to "extract" some kind of "meta-model" from OpenFOAM sources that could be used for GUI definition. As a result, GUI for any new solver should be extremely cheap to introduce and maintain. 
+[OpenFOAM](https://en.wikipedia.org/wiki/OpenFOAM) is an open source platform to build finite volume solvers. As a result, the number of solvers it supports is unlimited. As of today, there are no efficient way to build a GUI for all these solvers (including different forks and versions). Absence of freely available GUI makes OpenFOAM adoption difficult. [OpenCasCade](https://www.opencascade.com) & [KETEP](http://www.ketep.re.kr/eng) are going to come up with a generic approach to build OpenFOAM solver's GUI. The main idea is to "extract" some kind of "meta-model" from OpenFOAM sources that could be used for GUI definition. As a result, GUI for any new solver should be extremely cheap to introduce and maintain. 
 
 # Requirements
 1. It should be possible to populate the _meta-model_ items both automatically (via corresponding scripts) and manually. This comes from the fact that some OpenFOAM entities could be difficult to formalize. Therefore, a way to incorporate _manual_ description should be supported.
@@ -77,7 +77,7 @@ GUI is supposed to be a WEB first. This design has the following benefits
 1. GUI could be easily installed and run in both ways on premise and cloud.
 1. OpenFOAM developers could promote and charge for their "proprietary" solvers usage.
 
-GUI is going to be integrated with SALOME
+GUI is going to be integrated with [SALOME](https://www.salome-platform.org)
 * Get access and be empowered by most of the SALOME services (like meshing and modelling).
 
 # Contribution
