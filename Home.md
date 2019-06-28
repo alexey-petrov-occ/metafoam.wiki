@@ -93,8 +93,24 @@ We are inviting all interested OpenFOAMers to formalize your knowledge in the me
 2. git commit
 3. git push --force
 
-## For Windows users
+## Windows and Linux line-endings
+As Docker creates Linux environment it requires files to be with the end of the line (EOL) `LF`.  
+Git on Windows clones repos with EOL `CRLF`.  
+To use LF on windows:  
+1. Set `autocrlf = false` in `.git/config`:  
+```bash
+[core]
+	autocrlf = false
+```
 
-Use command to fix new line issue:
+2. Remove `.git/index`
+1. Reset all files to LF:  
+```bash
+git reset --hard
+```
 
-`git config --global core.autocrlf false`
+4. Configure VSCode to use LF ad default:  
+```
+  // The default end of line character. Use \n for LF and \r\n for CRLF.
+  "files.eol": "\n",
+```
