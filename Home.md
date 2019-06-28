@@ -96,7 +96,7 @@ We are inviting all interested OpenFOAMers to formalize your knowledge in the me
 ## Windows and Linux line-endings
 As Docker creates Linux environment it requires files to be with the end of the line (EOL) `LF`.  
 Git on Windows clones repos with EOL `CRLF`.  
-To use LF on windows:  
+To use LF on windows go through the following steps:  
 1. Set `autocrlf = false` in `.git/config`:  
 ```bash
 [core]
